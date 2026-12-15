@@ -1,0 +1,6 @@
+.env
+.env.*
+config.php
+buuri-config.php
+buuri-private-uploads/
+*.log

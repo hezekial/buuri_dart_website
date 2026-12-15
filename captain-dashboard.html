@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#74452f">
+  <meta name="description" content="Secure tournament result submissions for Buuri Darts Association club captains.">
+  <title>Captain Dashboard | Buuri Darts Association</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Buuri Darts Association home">
+      <span class="brand-mark" aria-hidden="true"><img src="buuri-darts-logo.jpg" alt=""></span>
+      <span class="brand-name">BUURI DARTS ASSOCIATION</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about-us.html">About Us</a>
+      <a href="order-of-merit.html">Order of Merit</a>
+      <a href="news-updates.html">News &amp; Updates</a>
+      <a href="clubs.html">Member Clubs</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="eyebrow eyebrow-light"><span></span> For registered club captains</p>
+      <h1 id="page-title">Captain <em>dashboard.</em></h1>
+      <p>Sign in to submit tournament results for your club.</p>
+    </section>
+    <section class="content-section dashboard-section">
+      <div class="dashboard-wrap">
+        <div class="dashboard-notice" id="backend-status" role="status" aria-live="polite">
+          Captain accounts and file submissions are enabled after the PHP/MySQL backend is configured on the live host.
+        </div>
+
+        <section class="dashboard-panel login-panel" id="login-panel" aria-labelledby="login-title">
+          <p class="eyebrow"><span></span> Captain access</p>
+          <h2 id="login-title">Sign in</h2>
+          <p class="form-intro">Use the username and password provided by the association.</p>
+          <form id="login-form">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" maxlength="80" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-gold dashboard-submit" type="submit">Sign in</button>
+            <p class="form-message" id="login-message" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="dashboard-panel captain-panel" id="captain-panel" aria-labelledby="captain-title" hidden>
+          <div class="captain-panel-heading">
+            <div>
+              <p class="eyebrow"><span></span> Club captain</p>
+              <h2 id="captain-title">Tournament reports</h2>
+              <p class="captain-identity"><span id="captain-name"></span> · <strong id="captain-club"></strong></p>
+            </div>
+            <button class="button button-outline-dark" id="logout-button" type="button">Sign out</button>
+          </div>
+
+          <form id="result-form" class="result-form">
+            <h3>Submit a tournament result</h3>
+            <p class="form-intro">Submissions are stored privately for association review. Accepted formats: CSV, XLSX or PDF, up to 10 MB.</p>
+            <div class="form-grid">
+              <div>
+                <label for="tournament-name">Tournament name</label>
+                <input id="tournament-name" name="tournament_name" type="text" maxlength="160" required>
+              </div>
+              <div>
+                <label for="tournament-date">Event date</label>
+                <input id="tournament-date" name="tournament_date" type="date" required>
+              </div>
+            </div>
+            <label for="result-file">Results file</label>
+            <input id="result-file" name="result_file" type="file" accept=".csv,.xlsx,.pdf" required>
+            <label for="result-notes">Notes <span class="label-optional">(optional)</span></label>
+            <textarea id="result-notes" name="notes" rows="3" maxlength="1000" placeholder="Add any useful context for the association."></textarea>
+            <button class="button button-gold dashboard-submit" type="submit">Submit results</button>
+            <p class="form-message" id="result-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="submissions-block">
+            <h3>Your submissions</h3>
+            <div class="submission-table-wrap">
+              <table class="submission-table">
+                <thead><tr><th scope="col">Tournament</th><th scope="col">Date</th><th scope="col">File</th><th scope="col">Status</th></tr></thead>
+                <tbody id="submission-list"><tr><td colspan="4">No submissions yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true"><img src="buuri-darts-logo.jpg" alt=""></span><span class="brand-name">BUURI DARTS ASSOCIATION</span></a>
+    <p>The Arrow of Buuri and Beyond.</p>
+    <nav class="footer-links" aria-label="Policies">
+      <a href="legal-notice.html">Legal notice</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+    <small>© <span id="current-year"></span> Buuri Darts Association. All rights reserved.</small>
+  </footer>
+</body>
+</html>
